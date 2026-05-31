@@ -1,25 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Word = Microsoft.Office.Interop.Word;
 
 namespace valid
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         string fio;
@@ -29,8 +16,6 @@ namespace valid
             InitializeComponent();
         }
 
-
-        // Получает ФИО и отображаем в текстовом поле
         void GetData(object sender, RoutedEventArgs e)
         {
             var req = WebRequest.Create("http://localhost:4444/TransferSimulator/fullName");
@@ -46,23 +31,67 @@ namespace valid
 
         void PushData(object sender, RoutedEventArgs e)
         {
-            bool ok = true;
+            // Проверяем ФИО
+            bool hasDigits = false;
+            bool hasSpecChars = false;
 
             // Проверка на цифры
             foreach (char c in fio)
                 if (c >= '0' && c <= '9')
-                    ok = false;
+                    hasDigits = true;
 
             // Проверка на спецсимволы
             string spec = "!@#$%^&*();+/|=?:";
             foreach (char c in spec)
                 if (fio.Contains(c))
-                    ok = false;
+                    hasSpecChars = true;
 
-            if (ok)
+            bool isValid = !hasDigits && !hasSpecChars;
+
+            string result;
+            if (isValid)
+            {
+                result = "Успешно";
                 ResultText.Text = "Успешно";
+            }
             else
+            {
+                result = "Не успешно";
                 ResultText.Text = "ФИО содержит запрещенные символы";
+            }
+
+            // Записываем в файл
+            WriteToTestCase(fio, hasDigits || hasSpecChars, result);
+        }
+
+        private void WriteToTestCase(string fio, bool hasBadSymbols, string result)
+        {
+            string docPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ТестКейс.docx");
+            string fullPath = Path.GetFullPath(docPath);
+
+            if (!File.Exists(fullPath))
+            {
+                MessageBox.Show($"Файл не найден:\n{fullPath}");
+                return;
+            }
+
+            Word.Application wordApp = new Word.Application();
+            wordApp.Visible = false;
+
+            Word.Document doc = wordApp.Documents.Open(fullPath);
+            Word.Table table = doc.Tables[1];
+
+            // Добавляем строку и заполняем
+            Word.Row newRow = table.Rows.Add();
+            newRow.Cells[1].Range.Text = $"Ввод ФИО: {fio}";
+            newRow.Cells[2].Range.Text = hasBadSymbols ? "ФИО содержит запрещенные символы" : "Успешно";
+            newRow.Cells[3].Range.Text = result;
+
+            doc.Save();
+            doc.Close();
+            wordApp.Quit();
+
+            MessageBox.Show("Результат записан в ТестКейс.docx");
         }
     }
 }

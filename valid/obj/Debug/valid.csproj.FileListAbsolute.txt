@@ -1,0 +1,14 @@
+C:\Users\cl1me\source\repos\test2\valid\bin\Debug\valid.exe.config
+C:\Users\cl1me\source\repos\test2\valid\bin\Debug\valid.exe
+C:\Users\cl1me\source\repos\test2\valid\bin\Debug\valid.pdb
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.csproj.AssemblyReference.cache
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\MainWindow.baml
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\MainWindow.g.cs
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\App.g.cs
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid_MarkupCompile.cache
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.g.resources
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.Properties.Resources.resources
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.csproj.GenerateResource.cache
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.csproj.CoreCompileInputs.cache
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.exe
+C:\Users\cl1me\source\repos\test2\valid\obj\Debug\valid.pdb
