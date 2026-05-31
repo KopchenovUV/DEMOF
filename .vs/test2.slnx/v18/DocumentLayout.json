@@ -1,0 +1,176 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\cl1me\\source\\repos\\test2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|c:\\users\\cl1me\\source\\repos\\test2\\test2\\pages\\loginpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\pages\\loginpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\pages\\userpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\pages\\userpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795B4B49-1C98-4020-856A-AECA8FE473AD}|valid\\valid.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\valid\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{795B4B49-1C98-4020-856A-AECA8FE473AD}|valid\\valid.csproj|solutionrelative:valid\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795B4B49-1C98-4020-856A-AECA8FE473AD}|valid\\valid.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\valid\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{795B4B49-1C98-4020-856A-AECA8FE473AD}|valid\\valid.csproj|solutionrelative:valid\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\pages\\userpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\pages\\userpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\pages\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\pages\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\pages\\adminpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\pages\\adminpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\pages\\adminpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\pages\\adminpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|C:\\Users\\cl1me\\source\\repos\\test2\\test2\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E98C9AF3-3873-463F-98AB-77E4AA233160}|test2\\test2.csproj|solutionrelative:test2\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\valid\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "valid\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\valid\\MainWindow.xaml.cs",
+              "RelativeToolTip": "valid\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T09:05:42.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\valid\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "valid\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\valid\\MainWindow.xaml",
+              "RelativeToolTip": "valid\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-31T09:05:22.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\UserPage.xaml.cs",
+              "RelativeDocumentMoniker": "test2\\Pages\\UserPage.xaml.cs",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\UserPage.xaml.cs",
+              "RelativeToolTip": "test2\\Pages\\UserPage.xaml.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAADwvx0AAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T09:04:35.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LoginPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\LoginPage.xaml.cs",
+              "RelativeDocumentMoniker": "test2\\Pages\\LoginPage.xaml.cs",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\LoginPage.xaml.cs",
+              "RelativeToolTip": "test2\\Pages\\LoginPage.xaml.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABYAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T09:04:08.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AdminPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\AdminPage.xaml.cs",
+              "RelativeDocumentMoniker": "test2\\Pages\\AdminPage.xaml.cs",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\AdminPage.xaml.cs",
+              "RelativeToolTip": "test2\\Pages\\AdminPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T09:02:47.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UserPage.xaml",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\UserPage.xaml",
+              "RelativeDocumentMoniker": "test2\\Pages\\UserPage.xaml",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\UserPage.xaml",
+              "RelativeToolTip": "test2\\Pages\\UserPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-31T09:00:00.928Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginPage.xaml",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\LoginPage.xaml",
+              "RelativeDocumentMoniker": "test2\\Pages\\LoginPage.xaml",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\LoginPage.xaml",
+              "RelativeToolTip": "test2\\Pages\\LoginPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-31T08:59:54.975Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminPage.xaml",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\AdminPage.xaml",
+              "RelativeDocumentMoniker": "test2\\Pages\\AdminPage.xaml",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\Pages\\AdminPage.xaml",
+              "RelativeToolTip": "test2\\Pages\\AdminPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-31T08:59:50.169Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "test2\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\MainWindow.xaml",
+              "RelativeToolTip": "test2\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-31T08:57:21.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "test2\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\cl1me\\source\\repos\\test2\\test2\\MainWindow.xaml.cs",
+              "RelativeToolTip": "test2\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-31T08:57:20.886Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
