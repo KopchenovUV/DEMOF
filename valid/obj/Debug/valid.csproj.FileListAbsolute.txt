@@ -16,7 +16,6 @@ C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\bin\Debug\valid.exe.con
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\bin\Debug\valid.exe
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\bin\Debug\valid.pdb
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\obj\Debug\valid.csproj.AssemblyReference.cache
-C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\obj\Debug\valid.exe.config
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\obj\Debug\MainWindow.baml
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\obj\Debug\MainWindow.g.cs
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\valid\obj\Debug\App.g.cs

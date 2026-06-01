@@ -52,4 +52,3 @@ C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\test2\obj\Debug\test2.csproj.
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\test2\obj\Debug\test2.csproj.Up2Date
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\test2\obj\Debug\test2.exe
 C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\test2\obj\Debug\test2.pdb
-C:\Users\kopch\OneDrive\Desktop\демоФ\2-3\ex2\test2\obj\Debug\test2.exe.config
