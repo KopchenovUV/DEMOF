@@ -14,13 +14,13 @@ namespace test2.Models
     
     public partial class Users
     {
-        public int Id { get; set; }
-        public int RoleID { get; set; }
+        public int ID_User { get; set; }
+        public int ID_Role { get; set; }
         public string Login { get; set; }
-        public string Password { get; set; }
-        public bool is_blocked { get; set; }
-        public Nullable<int> attemps { get; set; }
+        public string Password_Hash { get; set; }
+        public bool Is_Blocked { get; set; }
+        public Nullable<int> Failed_Attempts { get; set; }
     
-        public virtual Role Role { get; set; }
+        public virtual Roles Roles { get; set; }
     }
 }

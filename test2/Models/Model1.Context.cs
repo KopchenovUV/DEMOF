@@ -13,10 +13,10 @@ namespace test2.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class module4Entities : DbContext
+    public partial class gas159Entities : DbContext
     {
-        public module4Entities()
-            : base("name=module4Entities")
+        public gas159Entities()
+            : base("name=gas159Entities")
         {
         }
     
@@ -25,7 +25,13 @@ namespace test2.Models
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<Role> Role { get; set; }
+        public virtual DbSet<Customer> Customer { get; set; }
+        public virtual DbSet<Material> Material { get; set; }
+        public virtual DbSet<Order> Order { get; set; }
+        public virtual DbSet<OrderItem> OrderItem { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
+        public virtual DbSet<ProductMaterial> ProductMaterial { get; set; }
+        public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }

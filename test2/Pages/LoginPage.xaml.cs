@@ -1,108 +1,156 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using test2.Classes;
-using test2.Pages;
+using test2.Models;
 
 namespace test2.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для LoginPage.xaml
-    /// </summary>
     public partial class LoginPage : Page
     {
+        private int currentStep = 1;
+        private Button[] captchaButtons;
+
         public LoginPage()
         {
             InitializeComponent();
+            InitializeCaptcha();
+        }
+
+        private void InitializeCaptcha()
+        {
+            captchaButtons = new Button[] { btn1, btn2, btn3, btn4 };
+            ShuffleAndAssignCaptcha();
+        }
+
+        private void ShuffleAndAssignCaptcha()
+        {
+            currentStep = 1;
+
+            var pieces = new[]
+            {
+                new { Number = 1, File = "1.png" },
+                new { Number = 2, File = "2.png" },
+                new { Number = 3, File = "3.png" },
+                new { Number = 4, File = "4.png" }
+            };
+
+            var shuffledPieces = pieces.OrderBy(x => Guid.NewGuid()).ToArray();
+
+            for (int i = 0; i < captchaButtons.Length; i++)
+            {
+                var piece = shuffledPieces[i];
+                var btn = captchaButtons[i];
+
+                btn.IsEnabled = true;
+                btn.Tag = piece.Number;
+                btn.BorderBrush = Brushes.Gray;
+                btn.BorderThickness = new Thickness(2);
+
+                string imagePath = $"pack://application:,,,/Images/{piece.File}";
+                ((Image)btn.Content).Source = new BitmapImage(new Uri(imagePath, UriKind.Absolute));
+            }
+        }
+
+        private void CaptchaButton_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn == null) return;
+
+            int clickedNumber = (int)btn.Tag;
+
+            if (clickedNumber == currentStep)
+            {
+                // Правильный фрагмент — зелёная окантовка
+                btn.BorderBrush = Brushes.LimeGreen;
+                btn.BorderThickness = new Thickness(4);
+                btn.IsEnabled = false;
+
+                currentStep++;
+
+                if (currentStep > 4)
+                {
+                    MessageBox.Show("Капча успешно пройдена!", "Успех",
+                                   MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Неверный порядок!\nСледующим должен быть фрагмент: {currentStep}",
+                               "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShuffleAndAssignCaptcha(); // Перемешиваем заново
+            }
         }
 
         private void BtnSign_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                //Проверка на пустые поля
-                if (TxbLogin.Text == "")
+                if (string.IsNullOrWhiteSpace(TxbLogin.Text) || string.IsNullOrWhiteSpace(TxbPassword.Text))
                 {
-                    MessageBox.Show("Введите логин", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Введите логин и пароль!", "Предупреждение");
                     return;
                 }
 
-                if (TxbPassword.Text == "")
+                if (currentStep <= 4)
                 {
-                    MessageBox.Show("Введите пароль", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Сначала правильно соберите пазл (1 -> 2 -> 3 -> 4)!", "Ошибка");
                     return;
                 }
 
-                // Проверка на блокировку
-                var user = AppData.db.Users.FirstOrDefault
-                    (u => u.Login == TxbLogin.Text);
+                var user = AppData.db.Users.FirstOrDefault(u => u.Login == TxbLogin.Text);
 
-                if (user != null && user.is_blocked == true)
+                if (user?.Is_Blocked == true)
                 {
-                    MessageBox.Show("Вы заблокированы. Обратитесь к администратору.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Вы заблокированы. Обратитесь к администратору.", "Доступ запрещён");
                     return;
                 }
 
-                var CurrentUser = AppData.db.Users.FirstOrDefault
-                    (u => u.Login == TxbLogin.Text && u.Password == TxbPassword.Text);
+                var currentUser = AppData.db.Users.FirstOrDefault(u =>
+                    u.Login == TxbLogin.Text && u.Password_Hash == TxbPassword.Text);
 
-                if (CurrentUser == null)
+                if (currentUser == null)
                 {
-                    // Считаем попытки в БД
                     if (user != null)
                     {
-                        user.attemps = (user.attemps ?? 0) + 1;
-                        if (user.attemps >= 3)
+                        user.Failed_Attempts = (user.Failed_Attempts ?? 0) + 1;
+
+                        if (user.Failed_Attempts >= 3)
                         {
-                            user.is_blocked = true;
+                            user.Is_Blocked = true;
                             AppData.db.SaveChanges();
-                            MessageBox.Show("Вы заблокированы. Обратитесь к администратору.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Вы заблокированы. Обратитесь к администратору.", "Ошибка");
                         }
                         else
                         {
                             AppData.db.SaveChanges();
-                            MessageBox.Show("Вы ввели неверный логин или пароль.\nПожалуйста, проверьте ещё раз введенные данные", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show($"Неверный логин или пароль.\nПопыток осталось: {3 - user.Failed_Attempts}", "Ошибка");
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Вы ввели неверный логин или пароль.\nПожалуйста, проверьте ещё раз введенные данные", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Неверный логин или пароль", "Ошибка");
                     }
+                    ShuffleAndAssignCaptcha();
+                    return;
                 }
-                else
-                {
-                    // Сброс попыток при успешном входе
-                    CurrentUser.attemps = 0;
-                    AppData.db.SaveChanges();
 
-                    switch (CurrentUser.RoleID)
-                    {
-                        case 1:
-                            NavigationService.Navigate(new AdminPage());
-                            MessageBox.Show("Вы успешно авторизовались");
-                            break;
-                        case 2:
-                            NavigationService.Navigate(new UserPage());
-                            MessageBox.Show("Вы успешно авторизовались");
-                            break;
-                    }
-                }
+                currentUser.Failed_Attempts = 0;
+                AppData.db.SaveChanges();
+
+                MessageBox.Show("Вы успешно авторизовались!", "Успех");
+
+                if (currentUser.ID_Role == 1)
+                    NavigationService.Navigate(new AdminPage());
+                else
+                    NavigationService.Navigate(new UserPage());
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Произошла ошибка: {ex.Message}", "Ошибка",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Произошла ошибка: {ex.Message}", "Ошибка");
             }
         }
     }

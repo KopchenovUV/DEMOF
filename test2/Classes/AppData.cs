@@ -10,6 +10,6 @@ namespace test2.Classes
     internal class AppData
     {
         //Обращение к БД
-        public static module4Entities db = new module4Entities();
+        public static gas159Entities db = new gas159Entities();
     }
 }

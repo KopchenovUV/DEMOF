@@ -10,7 +10,7 @@
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal" Margin="5">
                 <Button Content="Получить данные" Click="GetData" Width="120" Height="30"/>
-                <TextBox x:Name="FioBox" Width="250" Margin="10,0,0,0"/>
+                <TextBox x:Name="InnBox" Width="250" Margin="10,0,0,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="5,10,5,5">
                 <Button Content="Отправить результат теста" Click="PushData" Width="120" Height="30"/>

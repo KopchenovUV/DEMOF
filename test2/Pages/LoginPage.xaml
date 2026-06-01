@@ -3,30 +3,42 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:test2.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      MinWidth="100"
-      MinHeight="100"
-      Title="Страница авторизации">
+      d:DesignHeight="550" d:DesignWidth="800"
+      Title="Авторизация">
 
     <Grid Background="LightGray">
-        <StackPanel VerticalAlignment="Center"
-                    Width="200"
-                    Height="Auto"
-                    HorizontalAlignment="Center"
-                    >
-            <TextBlock Text="Login"/>
-            <TextBox Name ="TxbLogin"/>
-            <TextBlock Text="Password"/>
-            <TextBox Name ="TxbPassword"/>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="320">
 
-            <Button Height="20" 
-                    Margin="10"
-                    Click="BtnSign_Click"
-                    Content="Войти"/>
+            <TextBlock Text="Авторизация" FontSize="26" HorizontalAlignment="Center" Margin="0,0,0,25" FontWeight="Bold"/>
+
+            <TextBlock Text="Логин" Margin="0,0,0,5"/>
+            <TextBox x:Name="TxbLogin" Margin="0,0,0,15" Height="28"/>
+
+            <TextBlock Text="Пароль" Margin="0,0,0,5"/>
+            <TextBox x:Name="TxbPassword" Margin="0,0,0,25" Height="28"/>
+
+            <!-- Капча -->
+            <TextBlock Text="Соберите пазл по порядку (1 -> 2 -> 3 -> 4)" 
+                       FontSize="14" HorizontalAlignment="Center" Margin="0,10,0,15"/>
+
+            <UniformGrid x:Name="CaptchaGrid" Rows="2" Columns="2" Width="240" Height="240" Margin="0,0,0,25">
+                <Button x:Name="btn1" Click="CaptchaButton_Click" Tag="1" Margin="5">
+                    <Image Source="pack://application:,,,/Images/1.png" Stretch="Uniform"/>
+                </Button>
+                <Button x:Name="btn2" Click="CaptchaButton_Click" Tag="2" Margin="5">
+                    <Image Source="pack://application:,,,/Images/2.png" Stretch="Uniform"/>
+                </Button>
+                <Button x:Name="btn3" Click="CaptchaButton_Click" Tag="3" Margin="5">
+                    <Image Source="pack://application:,,,/Images/3.png" Stretch="Uniform"/>
+                </Button>
+                <Button x:Name="btn4" Click="CaptchaButton_Click" Tag="4" Margin="5">
+                    <Image Source="pack://application:,,,/Images/4.png" Stretch="Uniform"/>
+                </Button>
+            </UniformGrid>
+
+            <Button Content="Войти" Height="40" FontSize="16" Click="BtnSign_Click"/>
+
         </StackPanel>
-
-
     </Grid>
 </Page>

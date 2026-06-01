@@ -4,11 +4,22 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="8c57f5be364a406f8a564dce295dd041" Name="Diagram1">
-        <EntityTypeShape EntityType="module4Model.Role" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="module4Model.sysdiagrams" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="module4Model.Users" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <AssociationConnector Association="module4Model.FK_Users_Role" ManuallyRouted="false" />
+      <Diagram DiagramId="9b4149ff864f438bb5183ebc028a502d" Name="Diagram1">
+        <EntityTypeShape EntityType="gas159Model.Customer" Width="1.5" PointX="1.5" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.Material" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.Order" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.OrderItem" Width="1.5" PointX="3" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.Product" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.ProductMaterial" Width="1.5" PointX="3" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.Roles" Width="1.5" PointX="5.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.sysdiagrams" Width="1.5" PointX="2.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="gas159Model.Users" Width="1.5" PointX="8" PointY="2.125" IsExpanded="true" />
+        <AssociationConnector Association="gas159Model.FK_Order_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="gas159Model.FK_PM_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="gas159Model.FK_OI_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="gas159Model.FK_OI_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="gas159Model.FK_PM_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="gas159Model.FK_Users_Roles" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -12,18 +12,23 @@ namespace test2.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class Role
+    public partial class Product
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Role()
+        public Product()
         {
-            this.Users = new HashSet<Users>();
+            this.OrderItem = new HashSet<OrderItem>();
+            this.ProductMaterial = new HashSet<ProductMaterial>();
         }
     
-        public int Id { get; set; }
-        public string Title { get; set; }
+        public string Code { get; set; }
+        public string Name { get; set; }
+        public string Unit { get; set; }
+        public decimal Price { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Users> Users { get; set; }
+        public virtual ICollection<OrderItem> OrderItem { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ProductMaterial> ProductMaterial { get; set; }
     }
 }

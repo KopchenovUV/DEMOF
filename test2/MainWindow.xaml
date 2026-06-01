@@ -6,12 +6,11 @@
         xmlns:local="clr-namespace:test2"
         mc:Ignorable="d"
         Title="Название" 
-        Height="450" 
+        Height="600" 
         Width="800"
         MinWidth="400"
         MinHeight="300"
-        WindowStartupLocation="CenterScreen"
-        Icon="/Images/icon.ico">
+        WindowStartupLocation="CenterScreen">
 
     <Grid>
         <Frame x:Name="MainFrame"

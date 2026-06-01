@@ -1,97 +1,118 @@
 ﻿using System;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Windows;
+using System.Windows.Media;
 using Word = Microsoft.Office.Interop.Word;
 
 namespace valid
 {
     public partial class MainWindow : Window
     {
-        string fio;
+        private string currentInn = "";
 
         public MainWindow()
         {
             InitializeComponent();
         }
 
-        void GetData(object sender, RoutedEventArgs e)
+        private void GetData(object sender, RoutedEventArgs e)
         {
-            var req = WebRequest.Create("http://localhost:4444/TransferSimulator/fullName");
-            var res = req.GetResponse();
-            var sr = new StreamReader(res.GetResponseStream());
-            string json = sr.ReadToEnd();
-            sr.Close();
-            res.Close();
+            try
+            {
+                var req = WebRequest.Create("http://localhost:4444/TransferSimulator/inn");
+                var res = req.GetResponse();
 
-            fio = json.Split('"')[3];
-            FioBox.Text = fio;
+                string json;
+                using (var sr = new StreamReader(res.GetResponseStream()))
+                {
+                    json = sr.ReadToEnd();
+                }
+
+                res.Close();
+
+                currentInn = json.Split('"')[3];   // Извлекаем ИНН из JSON
+
+                InnBox.Text = currentInn;
+                ResultText.Text = "";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка получения данных:\n{ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
-        void PushData(object sender, RoutedEventArgs e)
+        private void PushData(object sender, RoutedEventArgs e)
         {
-            // Проверяем ФИО
-            bool hasDigits = false;
-            bool hasSpecChars = false;
-
-            // Проверка на цифры
-            foreach (char c in fio)
-                if (c >= '0' && c <= '9')
-                    hasDigits = true;
-
-            // Проверка на спецсимволы
-            string spec = "!@#$%^&*();+/|=?:";
-            foreach (char c in spec)
-                if (fio.Contains(c))
-                    hasSpecChars = true;
-
-            bool isValid = !hasDigits && !hasSpecChars;
-
-            string result;
-            if (isValid)
+            if (string.IsNullOrWhiteSpace(currentInn))
             {
-                result = "Успешно";
-                ResultText.Text = "Успешно";
-            }
-            else
-            {
-                result = "Не успешно";
-                ResultText.Text = "ФИО содержит запрещенные символы";
-            }
-
-            // Записываем в файл
-            WriteToTestCase(fio, hasDigits || hasSpecChars, result);
-        }
-
-        private void WriteToTestCase(string fio, bool hasBadSymbols, string result)
-        {
-            string docPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ТестКейс.docx");
-            string fullPath = Path.GetFullPath(docPath);
-
-            if (!File.Exists(fullPath))
-            {
-                MessageBox.Show($"Файл не найден:\n{fullPath}");
+                MessageBox.Show("Сначала получите данные!", "Предупреждение");
                 return;
             }
 
-            Word.Application wordApp = new Word.Application();
-            wordApp.Visible = false;
+            bool isValid = ValidateInn(currentInn);
+            string resultText = isValid ? "Успешно" : "Не успешно";
 
-            Word.Document doc = wordApp.Documents.Open(fullPath);
-            Word.Table table = doc.Tables[1];
+            ResultText.Text = resultText;
+            ResultText.Foreground = isValid ? Brushes.Green : Brushes.Red;
 
-            // Добавляем строку и заполняем
-            Word.Row newRow = table.Rows.Add();
-            newRow.Cells[1].Range.Text = $"Ввод ФИО: {fio}";
-            newRow.Cells[2].Range.Text = hasBadSymbols ? "ФИО содержит запрещенные символы" : "Успешно";
-            newRow.Cells[3].Range.Text = result;
+            WriteToTestCase(currentInn, isValid, resultText);
+        }
 
-            doc.Save();
-            doc.Close();
-            wordApp.Quit();
+        // Валидация ИНН (два критерия)
+        private bool ValidateInn(string inn)
+        {
+            if (string.IsNullOrWhiteSpace(inn))
+                return false;
 
-            MessageBox.Show("Результат записан в ТестКейс.docx");
+            // Критерий 1: Длина = 10 символов
+            if (inn.Length != 10)
+                return false;
+
+            // Критерий 2: Только цифры
+            if (!inn.All(char.IsDigit))
+                return false;
+
+            return true;
+        }
+
+        private void WriteToTestCase(string inn, bool isValid, string result)
+        {
+            try
+            {
+                string docPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ТестКейс.docx");
+                string fullPath = Path.GetFullPath(docPath);
+
+                if (!File.Exists(fullPath))
+                {
+                    MessageBox.Show($"Файл ТестКейс.docx не найден:\n{fullPath}");
+                    return;
+                }
+
+                Word.Application wordApp = new Word.Application();
+                wordApp.Visible = false;
+
+                Word.Document doc = wordApp.Documents.Open(fullPath);
+                Word.Table table = doc.Tables[1];
+
+                Word.Row newRow = table.Rows.Add();
+
+                newRow.Cells[1].Range.Text = $"Ввод ИНН: {inn}";
+                newRow.Cells[2].Range.Text = isValid ? "Корректный ИНН" : "ИНН некорректный";
+                newRow.Cells[3].Range.Text = result;
+
+                doc.Save();
+                doc.Close();
+                wordApp.Quit();
+
+                MessageBox.Show("Результат успешно записан в ТестКейс.docx", "Готово");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка записи в Word:\n{ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
